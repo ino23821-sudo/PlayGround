@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101611">
+  <title>Iron Oath — A Borderlands Chronicle</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%228%22 fill=%22%23111713%22/><path d=%22M32 8l7 17 17 7-17 7-7 17-7-17-17-7 17-7z%22 fill=%22%23d4ad68%22/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Spectral:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="scene" aria-label="Game world"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">✦</div><div><div class="brand-name">IRON OATH</div><div class="brand-sub">A BORDERLANDS CHRONICLE</div></div></div>
+      <div class="campaign"><span class="campaign-kicker">THE WESTERN MARCH</span><span class="campaign-date" id="dateLabel">Day 1 · Dawn</span></div>
+      <div class="top-actions"><button class="icon-button" id="soundBtn" title="Toggle sound">♫</button><button class="icon-button" id="helpBtn" title="Controls">?</button></div>
+    </header>
+    <section class="hud" id="hud">
+      <div class="status-card">
+        <div class="avatar">♙</div><div class="status-main"><div class="player-name">SER ROWAN <span class="rank">WANDERER</span></div><div class="health-track"><i id="healthBar"></i></div><div class="health-copy"><span id="healthText">100 / 100</span><span class="health-label">VITALITY</span></div></div>
+      </div>
+      <div class="resources">
+        <div class="resource"><span class="resource-icon gold">◈</span><div><small>COIN</small><strong id="goldValue">240</strong></div></div>
+        <div class="resource"><span class="resource-icon food">✤</span><div><small>RATIONS</small><strong id="foodValue">36</strong></div></div>
+        <div class="resource"><span class="resource-icon renown">✧</span><div><small>RENOWN</small><strong id="renownValue">0</strong></div></div>
+      </div>
+      <div class="party-card"><div class="party-number" id="troopCount">8</div><div><small>YOUR COMPANY</small><strong><span id="fitCount">8</span> FIGHTING</strong></div><div class="party-emblem">⚑</div></div>
+    </section>
+    <section class="world-title" id="worldTitle"><span class="eyebrow">A KINGDOM IN TURMOIL</span><h1>The Marches<br><em>are calling.</em></h1><p>Gather your company. Keep them fed.<br>Make your name along the old road.</p><div class="objective"><span class="objective-seal">Ⅰ</span><div><small>YOUR FIRST OATH</small><strong id="objectiveText">Defeat 3 hostile warbands</strong></div></div></section>
+    <div class="location-pill" id="locationPill"><span class="loc-dot"></span><span id="locationName">Raven's Rest</span><span class="loc-divider">·</span><span id="weatherName">Clear skies</span></div>
+    <div class="map-controls" id="mapControls"><div class="control-hint"><kbd>Click</kbd> travel <span>·</span> <kbd>Wheel</kbd> zoom</div><button id="rosterBtn" class="small-button">⚑ &nbsp; COMPANY <b id="rosterSize">8</b></button></div>
+    <section class="battle-hud hidden" id="battleHud">
+      <div class="battle-top"><div><span class="eyebrow danger-text">HOSTILE ENCOUNTER</span><h2 id="battleTitle">Bandits on the road</h2></div><div class="battle-force"><span>YOUR COMPANY <b id="battleAllyCount">8</b></span><i></i><span>RAIDERS <b id="battleEnemyCount">6</b></span></div></div>
+      <div class="battle-bottom"><div class="command-wrap"><small>FIELD COMMAND</small><div class="commands"><button class="command active" data-command="follow"><kbd>1</kbd> FOLLOW</button><button class="command" data-command="hold"><kbd>2</kbd> HOLD</button><button class="command" data-command="charge"><kbd>3</kbd> CHARGE</button></div></div><div class="battle-hint"><span class="mouse-icon">⌖</span><div><strong>Steel decides the day.</strong><small>Click to strike · Hold right mouse / Space to guard</small></div></div><button class="retreat-button" id="retreatBtn">RETREAT</button></div>
+      <div class="battle-health"><span>VITALITY</span><div class="health-track"><i id="battleHealthBar"></i></div><b id="battleHealthText">100</b></div>
+    </section>
+    <section class="notice" id="notice"><span class="notice-icon">✦</span><span id="noticeText">The road is yours, for now.</span></section>
+    <section class="panel hidden" id="panel"><button class="panel-close" id="panelClose">×</button><div id="panelContent"></div></section>
+    <section class="modal hidden" id="modal"><div class="modal-card" id="modalContent"></div></section>
+    <div class="toast" id="toast"></div>
+    <div class="battle-flash" id="battleFlash"></div>
+    <div class="map-legend" id="mapLegend"><span><i class="legend-you"></i> YOU</span><span><i class="legend-town"></i> SETTLEMENT</span><span><i class="legend-enemy"></i> HOSTILE</span></div>
+    <div class="battle-legend hidden" id="battleLegend"><span class="ally-dot"></span> YOUR COMPANY <span class="enemy-dot"></span> RAIDERS <span class="player-dot"></span> YOU</div>
+    <div class="map-ribbon" id="mapRibbon">THE KINGDOM OF ALDERFELL <span>✦</span> WESTERN MARCHES</div>
+    <div class="battle-ribbon hidden" id="battleRibbon">THE OLD KING'S ROAD · AMBUSH SITE</div>
+    <div class="mobile-controls hidden" id="mobileControls"><div class="dpad"><button data-move="up">▲</button><div><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div></div><div class="mobile-actions"><button id="mobileGuard">GUARD</button><button id="mobileAttack">STRIKE</button></div></div>
+    <footer class="footer"><span>IRON OATH <i>·</i> A TALE OF THE MARCHES</span><span id="footerHint">Click a settlement to visit · Click a warband to engage</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
